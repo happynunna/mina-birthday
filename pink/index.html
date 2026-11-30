@@ -345,6 +345,52 @@
   .sl{flex:0 0 calc(100vw - 48px)!important;max-width:572px!important;border-radius:10px!important;box-shadow:none!important;transform:none!important;opacity:1!important;scroll-snap-align:center}
   .sl img{aspect-ratio:auto!important;height:min(118vw,640px);object-fit:cover}
   .write .nm{flex:0 0 64px!important;border-right:1px solid var(--line)!important;margin-right:12px;padding-right:8px!important}
+
+  /* D+day */
+  .dday{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:8px 16px;box-shadow:0 4px 0 var(--ink);font-size:15px;color:var(--ink);margin-bottom:34px;animation:ddin .8s cubic-bezier(.2,1.6,.4,1) both}
+  .dday i{font-style:normal;animation:beat 1.2s ease-in-out infinite;display:inline-block}
+  .dday b{margin-left:4px;color:var(--red);font-size:17px}
+  .dday em{font-style:normal}
+  @keyframes ddin{from{transform:translateY(-30px) scale(.6);opacity:0}}
+  @keyframes beat{15%{transform:scale(1.3)}30%{transform:scale(1)}45%{transform:scale(1.15)}60%{transform:scale(1)}}
+  .hero{gap:0}
+  /* 케이크 들고 오는 캐릭터 */
+  .frame{width:min(280px,72vw)!important;aspect-ratio:auto!important}
+  .carrier{position:relative;animation:walkin 3s cubic-bezier(.25,.6,.35,1) both}
+  @keyframes walkin{from{transform:translateX(-115vw)}to{transform:none}}
+  .bobber{position:relative;animation:totong .3s ease-in-out infinite alternate}
+  @keyframes totong{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-12px) rotate(3deg)}}
+  .arrived .bobber{animation:none}
+  .carrier .cakesvg{display:block;width:74%;height:auto;margin:0 auto -16%;position:relative;z-index:2;animation:none!important}
+  .buddy{display:block;width:62%;margin:0 auto;position:relative;z-index:1}
+  .foot{transform-box:fill-box;transform-origin:center}
+  .walking .foot.l{animation:stepA .3s infinite alternate}.walking .foot.r{animation:stepA .3s infinite alternate-reverse}
+  @keyframes stepA{to{transform:translateY(-5px)}}
+  .bubble{position:absolute;left:58%;top:-8%;z-index:5;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:8px 12px;font-size:14px;line-height:1.35;color:var(--ink);white-space:nowrap;transform:scale(0);transform-origin:0 100%;transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+  .bubble::after{content:"";position:absolute;left:14px;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg)}
+  .arrived .bubble{transform:scale(1)}
+  .lit .bubble{transform:scale(1)}
+  .out .buddy{animation:yay .5s ease-in-out 4}
+  @keyframes yay{50%{transform:translateY(-18px)}}
+  .out .arm.l{transform:rotate(-12deg);transform-origin:58px 70px;transition:.3s}.out .arm.r{transform:rotate(12deg);transform-origin:142px 70px;transition:.3s}
+  .chong{position:absolute;z-index:3;font-size:15px;color:var(--sub);pointer-events:none;animation:chong 1s ease-out forwards}
+  @keyframes chong{to{transform:translateY(-26px);opacity:0}}
+  .hero:not(.arrived) .prompt{opacity:0;pointer-events:none}
+  .prompt{transition:opacity .6s}
+  /* 편지 열기 확인창 */
+  .ask{position:fixed;inset:0;z-index:65;display:flex;align-items:center;justify-content:center;background:rgba(107,59,74,.25);opacity:0;pointer-events:none;transition:opacity .25s}
+  .ask.show{opacity:1;pointer-events:auto}
+  .askbox{width:min(300px,84vw);background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;transform:scale(.7);transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+  .ask.show .askbox{transform:scale(1)}
+  .askbar{display:flex;justify-content:space-between;align-items:center;background:#ffb6c8;border-bottom:3px solid var(--ink);padding:6px 10px;font-size:14px;color:var(--ink)}
+  .askbar button{width:24px;height:24px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);font-size:13px;line-height:18px;cursor:pointer;transition:transform .2s}
+  .askmsg{padding:22px 16px 10px;text-align:center;font-size:18px;color:var(--ink)}
+  .askbtns{display:flex;gap:10px;justify-content:center;padding:12px 16px 18px}
+  .askbtns button{flex:1;border:2.5px solid var(--ink);border-radius:10px;background:#ffe7a8;box-shadow:0 4px 0 var(--ink);font-size:17px;color:var(--ink);padding:9px 0;cursor:pointer}
+  .askbtns button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+  .askbtns button+button{background:#ffc9d7}
+  .shake{animation:shk2 .4s}
+  @keyframes shk2{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
 </style>
 </head>
 <body class="locked sealed">
@@ -359,8 +405,11 @@
 
 <!-- ===== HERO ===== -->
 <section class="hero" id="hero">
+  <div class="dday" id="dday"><span>나현</span><i>💗</i><span>민아</span><b><em id="dd">0</em>일째</b></div>
   <div class="frame" id="frame" role="button" aria-label="촛불 끄기">
-    <svg class="cakesvg" viewBox="0 0 200 200" aria-label="케이크">
+    <div class="carrier" id="carrier"><div class="bobber">
+      <div class="bubble" id="bubble">케이크 가져왔어!<br>촛불 후~ 불어줘 🎂</div>
+      <svg class="cakesvg" viewBox="0 0 200 200" aria-label="케이크">
       <g stroke="#6b3b4a" stroke-width="3.5" stroke-linejoin="round">
         <ellipse cx="100" cy="172" rx="78" ry="12" fill="#fff"/>
         <rect x="35" y="110" width="130" height="60" rx="14" fill="#ffc9d7"/>
@@ -374,6 +423,24 @@
       <circle cx="62" cy="148" r="5" fill="#ff7fa3"/><circle cx="100" cy="152" r="5" fill="#e5d6ff" stroke="#6b3b4a" stroke-width="2"/>
       <circle cx="138" cy="148" r="5" fill="#ff7fa3"/><circle cx="80" cy="98" r="4" fill="#ff7fa3"/><circle cx="120" cy="98" r="4" fill="#ff7fa3"/>
     </svg>
+      <svg class="buddy" viewBox="0 0 200 150" aria-hidden="true">
+        <g stroke="#6b3b4a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <path class="arm l" d="M58 70 Q40 40 52 14" fill="none"/>
+          <path class="arm r" d="M142 70 Q160 40 148 14" fill="none"/>
+          <ellipse cx="72" cy="46" rx="12" ry="30" fill="#fff" transform="rotate(-14 72 46)"/>
+          <ellipse cx="128" cy="46" rx="12" ry="30" fill="#fff" transform="rotate(14 128 46)"/>
+          <ellipse cx="72" cy="48" rx="5" ry="18" fill="#ffc9d7" stroke="none" transform="rotate(-14 72 48)"/>
+          <ellipse cx="128" cy="48" rx="5" ry="18" fill="#ffc9d7" stroke="none" transform="rotate(14 128 48)"/>
+          <ellipse cx="100" cy="98" rx="52" ry="44" fill="#fff"/>
+          <ellipse class="foot l" cx="78" cy="140" rx="14" ry="8" fill="#fff"/>
+          <ellipse class="foot r" cx="122" cy="140" rx="14" ry="8" fill="#fff"/>
+        </g>
+        <circle cx="82" cy="94" r="5" fill="#6b3b4a"/><circle cx="118" cy="94" r="5" fill="#6b3b4a"/>
+        <circle cx="84" cy="92" r="1.6" fill="#fff"/><circle cx="120" cy="92" r="1.6" fill="#fff"/>
+        <ellipse cx="70" cy="108" rx="9" ry="6" fill="#ffb6c8"/><ellipse cx="130" cy="108" rx="9" ry="6" fill="#ffb6c8"/>
+        <path class="mouth" d="M93 106 q7 8 14 0" fill="none" stroke="#6b3b4a" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+    </div></div>
   </div>
   <div class="prompt">
     <p>MAKE A WISH</p>
@@ -458,6 +525,11 @@
   <button class="act" id="save" aria-label="저장"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg></button>
   <button class="act" id="share" aria-label="공유"><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></button>
 </div>
+<div class="ask" id="ask"><div class="askbox" id="askbox">
+  <div class="askbar"><span>💌 알림</span><button id="askx" aria-label="닫기">✕</button></div>
+  <div class="askmsg">편지를 열어보시겠습니까?</div>
+  <div class="askbtns"><button class="askyes">예</button><button class="askyes">네</button></div>
+</div></div>
 <div class="lb" id="lb"><img alt=""><span class="x">×</span></div>
 <div class="toast" id="toast"></div>
 
@@ -503,11 +575,23 @@ const hero=$('#hero');let done=false,stream=null;
 function blow(){
   if(done)return;done=true;play();
   if(stream){stream.getTracks().forEach(t=>t.stop());hero.classList.remove('listening')}
-  body.classList.add('out');
+  body.classList.add('out');const bb=document.getElementById('bubble');if(bb)bb.innerHTML='와아~ 생일 축하해!! 🎉';
   if(navigator.vibrate)navigator.vibrate(40);
   setTimeout(()=>{body.classList.add('lit');body.classList.remove('locked');play();setTimeout(()=>{const z=document.getElementById('letterZone');if(z&&!z.classList.contains('gone'))z.scrollIntoView({behavior:'smooth',block:'center'})},2200)},1100);
 }
-$('#frame').addEventListener('click',blow);
+$('#frame').addEventListener('click',()=>{if(hero.classList.contains('arrived'))blow()});
+/* 총총총 걸어오기 */
+(()=>{const car=$('#carrier');hero.classList.add('walking');
+  const iv=setInterval(()=>{const r=car.getBoundingClientRect(),hr=hero.getBoundingClientRect();if(r.right<0)return;
+    const s=document.createElement('span');s.className='chong';s.textContent='총';
+    s.style.left=(r.left-hr.left+r.width*.3+Math.random()*20)+'px';s.style.top=(r.bottom-hr.top-20)+'px';hero.appendChild(s);setTimeout(()=>s.remove(),1000)},330);
+  car.addEventListener('animationend',e=>{if(e.animationName!=='walkin')return;clearInterval(iv);hero.classList.remove('walking');hero.classList.add('arrived')});
+})();
+/* D+day */
+(()=>{const start=new Date(2019,2,2),now=new Date();const t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const n=Math.round((t-start)/864e5)+1;const el=$('#dd');let s=null;
+  (function f(ts){if(!s)s=ts;const p=Math.min(1,(ts-s)/1600);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(f)})(performance.now());
+})();
 $('#tapBlow').addEventListener('click',e=>{e.stopPropagation();blow()});
 $('#mic').addEventListener('click',async e=>{
   e.stopPropagation();const btn=e.currentTarget;song.play().then(()=>{if(!done){song.pause();song.currentTime=0}}).catch(()=>{});
@@ -618,7 +702,7 @@ fr.addEventListener('pointerleave',()=>fr.style.transform='perspective(900px)');
 $('#relight').addEventListener('click',()=>{
   scrollTo({top:0,behavior:'smooth'});
   setTimeout(()=>{body.classList.remove('lit','out');body.classList.add('locked');done=false;heavy=false;flakes.length=90;
-    $('#mic').textContent='🎤 마이크로 불어서 끄기'},700);
+    $('#mic').textContent='🎤 마이크로 불어서 끄기';const bb=document.getElementById('bubble');if(bb)bb.innerHTML='케이크 가져왔어!<br>촛불 후~ 불어줘 🎂'},700);
 });
 
 /* ---------- 저장 / 공유 ---------- */
@@ -631,7 +715,12 @@ $('#share').addEventListener('click',async()=>{
 
 /* ---------- 편지 열기 ---------- */
 const envEl=$('#envelope');
-envEl.addEventListener('click',e=>{
+envEl.addEventListener('click',()=>{if(!envEl.classList.contains('open'))$('#ask').classList.add('show')});
+let xTries=0;
+$('#askx').addEventListener('click',()=>{const b=$('#askbox');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+  const x=$('#askx');xTries++;x.style.transform=`translate(${(Math.random()*-120)|0}px,${(Math.random()*30-15)|0}px)`;if(xTries>2)x.style.display='none'});
+document.querySelectorAll('.askyes').forEach(b=>b.addEventListener('click',()=>{$('#ask').classList.remove('show');openLetter()}));
+function openLetter(){
   if(envEl.classList.contains('open'))return;
   envEl.classList.add('open');if(navigator.vibrate)navigator.vibrate(30);
   const r=envEl.getBoundingClientRect();puff(r.left+r.width/2,r.top,60);
@@ -641,7 +730,7 @@ envEl.addEventListener('click',e=>{
     document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));zoom();
     $('#letter').scrollIntoView({behavior:'smooth',block:'start'});
   },1400);
-});
+}
 /* 촛불 끄면 봉투 쪽으로 */
 const _blow=blow;
 
@@ -689,6 +778,8 @@ document.body.appendChild(s);requestAnimationFrame(()=>requestAnimationFrame(()=
 setTimeout(()=>s.remove(),14500)},2200)})();
 </script>
 </body>
+</html>
+
 </html>
 
 </html>
