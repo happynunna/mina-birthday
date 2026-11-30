@@ -440,24 +440,37 @@
     </svg>
       <svg class="buddy" viewBox="0 0 200 240" aria-hidden="true">
         <g stroke="#6b3b4a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M70 150 Q40 100 50 22" fill="none"/>
-          <path d="M130 150 Q160 100 150 22" fill="none"/>
-          <circle cx="50" cy="20" r="8" fill="#fff"/><circle cx="150" cy="20" r="8" fill="#fff"/>
-          <g class="leg l"><rect x="76" y="186" width="20" height="34" rx="10" fill="#fff"/><ellipse cx="84" cy="222" rx="15" ry="9" fill="#fff"/></g>
-          <g class="leg r"><rect x="104" y="186" width="20" height="34" rx="10" fill="#fff"/><ellipse cx="116" cy="222" rx="15" ry="9" fill="#fff"/></g>
-          <ellipse cx="100" cy="168" rx="40" ry="34" fill="#fff"/>
-          <ellipse cx="100" cy="172" rx="20" ry="17" fill="#ffe3ec" stroke="none"/>
-          <ellipse cx="76" cy="42" rx="11" ry="28" fill="#fff" transform="rotate(-12 76 42)"/>
-          <ellipse cx="124" cy="42" rx="11" ry="28" fill="#fff" transform="rotate(12 124 42)"/>
-          <ellipse cx="76" cy="44" rx="4.5" ry="17" fill="#ffc9d7" stroke="none" transform="rotate(-12 76 44)"/>
-          <ellipse cx="124" cy="44" rx="4.5" ry="17" fill="#ffc9d7" stroke="none" transform="rotate(12 124 44)"/>
-          <circle cx="100" cy="100" r="44" fill="#fff"/>
-          <circle cx="146" cy="168" r="9" fill="#fff"/>
+          <!-- 팔 (케이크 들기) -->
+          <path d="M72 150 Q44 100 52 26" fill="none" stroke-width="16" stroke="#6b3b4a"/>
+          <path d="M72 150 Q44 100 52 26" fill="none" stroke-width="9" stroke="#f0c48c"/>
+          <path d="M128 150 Q156 100 148 26" fill="none" stroke-width="16" stroke="#6b3b4a"/>
+          <path d="M128 150 Q156 100 148 26" fill="none" stroke-width="9" stroke="#f0c48c"/>
+          <circle cx="52" cy="22" r="9" fill="#fff6ea"/><circle cx="148" cy="22" r="9" fill="#fff6ea"/>
+          <!-- 꼬리 -->
+          <path d="M136 182 q26 -6 20 -26 q-6 -14 -18 -4 q8 4 4 12 q-4 8 -12 6z" fill="#f0c48c"/>
+          <!-- 다리 -->
+          <g class="leg l"><rect x="76" y="186" width="20" height="32" rx="10" fill="#f0c48c"/><ellipse cx="84" cy="221" rx="14" ry="8" fill="#fff6ea"/></g>
+          <g class="leg r"><rect x="104" y="186" width="20" height="32" rx="10" fill="#f0c48c"/><ellipse cx="116" cy="221" rx="14" ry="8" fill="#fff6ea"/></g>
+          <!-- 몸 -->
+          <ellipse cx="100" cy="166" rx="38" ry="34" fill="#f0c48c"/>
+          <ellipse cx="100" cy="172" rx="22" ry="22" fill="#fff6ea" stroke="none"/>
+          <!-- 귀 -->
+          <path d="M58 76 L64 34 Q70 30 92 58z" fill="#f0c48c"/>
+          <path d="M142 76 L136 34 Q130 30 108 58z" fill="#f0c48c"/>
+          <path d="M66 64 L69 44 L82 58z" fill="#ffc9d7" stroke="none"/>
+          <path d="M134 64 L131 44 L118 58z" fill="#ffc9d7" stroke="none"/>
+          <!-- 머리 -->
+          <ellipse cx="100" cy="100" rx="50" ry="44" fill="#f0c48c"/>
         </g>
-        <circle cx="84" cy="98" r="5" fill="#6b3b4a"/><circle cx="116" cy="98" r="5" fill="#6b3b4a"/>
-        <circle cx="86" cy="96" r="1.6" fill="#fff"/><circle cx="118" cy="96" r="1.6" fill="#fff"/>
-        <ellipse cx="72" cy="112" rx="9" ry="6" fill="#ffb6c8"/><ellipse cx="128" cy="112" rx="9" ry="6" fill="#ffb6c8"/>
-        <path d="M93 110 q7 8 14 0" fill="none" stroke="#6b3b4a" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- 하얀 얼굴 아랫부분 -->
+        <path d="M60 112 Q64 92 82 98 Q100 104 118 98 Q136 92 140 112 Q136 140 100 142 Q64 140 60 112z" fill="#fff6ea"/>
+        <circle cx="80" cy="98" r="5.5" fill="#4a2a33"/><circle cx="120" cy="98" r="5.5" fill="#4a2a33"/>
+        <circle cx="82" cy="96" r="1.8" fill="#fff"/><circle cx="122" cy="96" r="1.8" fill="#fff"/>
+        <ellipse cx="100" cy="112" rx="6" ry="4.5" fill="#4a2a33"/>
+        <path d="M100 116 v5 M100 121 q-6 6 -11 1 M100 121 q6 6 11 1" fill="none" stroke="#4a2a33" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="68" cy="118" rx="8" ry="5" fill="#ffb6c8" opacity=".9"/><ellipse cx="132" cy="118" rx="8" ry="5" fill="#ffb6c8" opacity=".9"/>
+        <!-- 리본 -->
+        <g transform="translate(132 50) rotate(18)"><path d="M0 0 l-14 -9 v18z M0 0 l14 -9 v18z" fill="#ff8fb1" stroke="#6b3b4a" stroke-width="3" stroke-linejoin="round"/><circle r="4.5" fill="#ff8fb1" stroke="#6b3b4a" stroke-width="3"/></g>
       </svg>
     </div></div>
   </div>
