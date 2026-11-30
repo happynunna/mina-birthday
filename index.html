@@ -60,12 +60,14 @@
   .prompt p{font-size:12px;letter-spacing:.32em;color:var(--sub);font-weight:400}
   .prompt small{display:block;margin-top:10px;font-size:13px;color:var(--dim)}
   .out .prompt,.lit .prompt{opacity:0;pointer-events:none}
+  .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .btns .mic{margin-top:0}
   .mic{margin-top:18px;background:none;border:1px solid var(--line);color:var(--sub);font:inherit;font-size:12px;letter-spacing:.08em;padding:9px 16px;border-radius:999px;cursor:pointer}
   .meter{width:120px;height:1px;background:var(--line);margin:14px auto 0;overflow:hidden;opacity:0;transition:opacity .4s}
   .meter i{display:block;height:100%;width:0;background:var(--warm)}
   .listening .meter{opacity:1}
 
-  .hero-title{position:absolute;bottom:120px;left:0;right:0;text-align:center;opacity:0;transform:translateY(14px);transition:opacity 1.6s 1.6s,transform 1.6s 1.6s}
+  .hero-title{pointer-events:none;position:absolute;bottom:120px;left:0;right:0;text-align:center;opacity:0;transform:translateY(14px);transition:opacity 1.6s 1.6s,transform 1.6s 1.6s}
   .lit .hero-title{opacity:1;transform:none}
   .hero-title h1{font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(34px,10vw,52px);color:var(--red);text-shadow:0 0 24px rgba(255,59,59,.45)}
   .hero-title h1 .b{display:inline-block;animation:hop 1.3s ease-in-out infinite}
@@ -222,7 +224,7 @@
   <div class="prompt">
     <p>MAKE A WISH</p>
     <small>소원을 빌고, 촛불을 눌러 꺼 주세요</small>
-    <button class="mic" id="mic">마이크로 직접 불어서 끄기</button>
+    <div class="btns"><button class="mic" id="tapBlow">👆 눌러서 끄기</button><button class="mic" id="mic">🎤 마이크로 불어서 끄기</button></div>
     <div class="meter"><i id="lv"></i></div>
   </div>
   <div class="hero-title">
@@ -355,6 +357,7 @@ function blow(){
   setTimeout(()=>{body.classList.add('lit');body.classList.remove('locked');play()},1100);
 }
 $('#frame').addEventListener('click',blow);
+$('#tapBlow').addEventListener('click',e=>{e.stopPropagation();blow()});
 $('#mic').addEventListener('click',async e=>{
   e.stopPropagation();const btn=e.currentTarget;
   try{
@@ -464,7 +467,7 @@ fr.addEventListener('pointerleave',()=>fr.style.transform='perspective(900px)');
 $('#relight').addEventListener('click',()=>{
   scrollTo({top:0,behavior:'smooth'});
   setTimeout(()=>{body.classList.remove('lit','out');body.classList.add('locked');done=false;heavy=false;flakes.length=90;
-    $('#mic').textContent='마이크로 직접 불어서 끄기'},700);
+    $('#mic').textContent='🎤 마이크로 불어서 끄기'},700);
 });
 
 /* ---------- 저장 / 공유 ---------- */
