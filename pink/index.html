@@ -302,7 +302,8 @@
   /* gallery */
   .gallery{margin:70px -24px 0;padding-bottom:20px;text-align:center}
   .gal-head{font-size:26px;margin-bottom:10px;animation:wob 2.4s ease-in-out infinite}
-  .row{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:22px 24px;touch-action:pan-x pan-y;overscroll-behavior-x:contain;cursor:grab}
+  .row{overflow:hidden;padding:22px 0;touch-action:pan-y;cursor:grab}
+  .row .strip{display:flex;gap:18px;width:max-content;padding:0 9px;will-change:transform;transform:translate3d(0,0,0)}
   .row::-webkit-scrollbar{display:none}
   .pol{flex:0 0 auto;width:170px;background:#fff;padding:9px 9px 30px;border-radius:5px;box-shadow:0 10px 22px rgba(107,59,74,.18);transform:rotate(var(--r,-3deg));transition:transform .3s cubic-bezier(.2,1.6,.4,1);position:relative}
   .pol:nth-child(even){--r:3deg;margin-top:16px}
@@ -625,32 +626,40 @@ envEl.addEventListener('click',e=>{
 /* 촛불 끄면 봉투 쪽으로 */
 const _blow=blow;
 
-/* ---------- 사진 갤러리: 자동으로 흐르고, 손으로 밀 수 있음 ---------- */
+/* ---------- 사진 갤러리: 부드럽게 흐르고, 손으로 밀 수 있음 ---------- */
 document.querySelectorAll('.gallery .row').forEach(row=>{
-  row.innerHTML+=row.innerHTML; // 무한 루프용 복제
-  const dir=+row.dataset.dir;let pause=0,acc=0;
-  if(dir<0)row.scrollLeft=row.scrollWidth/2;
-  const hold=()=>pause=Date.now()+2500;
-  row.addEventListener('touchstart',hold,{passive:true});row.addEventListener('wheel',hold,{passive:true});
-  // 마우스 드래그
-  let down=false,sx=0,sl=0;
-  row.addEventListener('mousedown',e=>{down=true;sx=e.clientX;sl=row.scrollLeft;hold()});
-  addEventListener('mouseup',()=>down=false);
-  row.addEventListener('mousemove',e=>{if(down){row.scrollLeft=sl-(e.clientX-sx);hold()}});
-  (function tick(){
-    const half=row.scrollWidth/2;
-    if(Date.now()>pause&&!body.classList.contains('sealed')){acc+=.5*dir;const s=Math.trunc(acc);if(s){row.scrollLeft+=s;acc-=s}}
-    if(row.scrollLeft>=half)row.scrollLeft-=half;else if(row.scrollLeft<=0)row.scrollLeft+=half;
+  const strip=document.createElement('div');strip.className='strip';
+  strip.innerHTML=row.innerHTML+row.innerHTML;row.innerHTML='';row.appendChild(strip);
+  const dir=+row.dataset.dir;let x=0,half=0,pause=0,drag=false,sx=0,sy=0,startX=0,horiz=null,last=performance.now(),moved=false;
+  const measure=()=>{half=strip.scrollWidth/2};measure();addEventListener('resize',measure);
+  strip.querySelectorAll('img').forEach(im=>im.complete||im.addEventListener('load',measure));
+  if(dir>0)x=-half/2;
+  const wrap=()=>{if(!half)return;while(x<=-half)x+=half;while(x>0)x-=half};
+  const down=(cx,cy)=>{drag=true;sx=cx;sy=cy;startX=x;horiz=null;moved=false;pause=Infinity};
+  const move=(cx,cy,ev)=>{if(!drag)return;const dx=cx-sx,dy=cy-sy;
+    if(horiz===null&&(Math.abs(dx)>6||Math.abs(dy)>6))horiz=Math.abs(dx)>Math.abs(dy);
+    if(horiz){if(ev&&ev.cancelable)ev.preventDefault();moved=true;x=startX+dx;wrap()}};
+  const up=()=>{if(!drag)return;drag=false;pause=performance.now()+2000};
+  row.addEventListener('touchstart',e=>down(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+  row.addEventListener('touchmove',e=>move(e.touches[0].clientX,e.touches[0].clientY,e),{passive:false});
+  row.addEventListener('touchend',up);row.addEventListener('touchcancel',up);
+  row.addEventListener('mousedown',e=>{e.preventDefault();down(e.clientX,e.clientY)});
+  addEventListener('mousemove',e=>move(e.clientX,e.clientY));addEventListener('mouseup',up);
+  (function tick(t){
+    const dt=Math.min(50,t-last);last=t;if(!half||strip.scrollWidth/2!==half)measure();
+    if(!drag&&t>pause&&!body.classList.contains('sealed')){x-=dir*dt*.035;wrap()}
+    strip.style.transform=`translate3d(${x.toFixed(2)}px,0,0)`;
     requestAnimationFrame(tick);
-  })();
-  // 탭 = 크게, 두 번 탭 = 하트
-  row.querySelectorAll('.pol img').forEach(img=>{let last=0,tm;img.addEventListener('click',e=>{
-    hold();const n=Date.now();
-    if(n-last<300){clearTimeout(tm);last=0;const f=img.parentNode;
+  })(performance.now());
+  // 탭 = 크게, 두 번 탭 = 하트 (드래그 중엔 무시)
+  strip.querySelectorAll('.pol img').forEach(img=>{let lastT=0,tm;img.addEventListener('click',e=>{
+    if(moved){moved=false;return}
+    pause=performance.now()+2500;const n=Date.now();
+    if(n-lastT<300){clearTimeout(tm);lastT=0;const f=img.parentNode;
       const hh=document.createElementNS('http://www.w3.org/2000/svg','svg');hh.setAttribute('viewBox','0 0 24 24');hh.classList.add('bigheart');
       hh.innerHTML='<path d="M12 21s-8.5-5.2-8.5-11.2A4.8 4.8 0 0112 6.6a4.8 4.8 0 018.5 3.2C20.5 15.8 12 21 12 21z"/>';f.appendChild(hh);setTimeout(()=>hh.remove(),900);
       $('#like').dispatchEvent(new MouseEvent('click',{clientX:e.clientX,clientY:e.clientY}));
-    }else{last=n;tm=setTimeout(()=>{lb.querySelector('img').src=img.src;lb.classList.add('open');body.style.overflow='hidden'},300)}
+    }else{lastT=n;tm=setTimeout(()=>{lb.querySelector('img').src=img.src;lb.classList.add('open');body.style.overflow='hidden'},300)}
   })});
 });
 document.querySelectorAll('.blogpics img').forEach(img=>img.addEventListener('click',()=>{lb.querySelector('img').src=img.src;lb.classList.add('open');body.style.overflow='hidden'}));
@@ -672,6 +681,8 @@ document.body.appendChild(s);requestAnimationFrame(()=>requestAnimationFrame(()=
 setTimeout(()=>s.remove(),14500)},2200)})();
 </script>
 </body>
+</html>
+
 </html>
 
 </html>
