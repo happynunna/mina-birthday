@@ -391,6 +391,21 @@
   .askbtns button+button{background:#ffc9d7}
   .shake{animation:shk2 .4s}
   @keyframes shk2{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+
+  /* v3: 다리 달린 토끼 + 케이크 클로즈업 */
+  .dday{gap:6px!important}
+  .dday b{margin:0 2px!important;font-size:18px!important}
+  .carrier .cakesvg{width:70%;margin:0 auto -9%;transition:width 1.1s cubic-bezier(.2,.8,.2,1),margin 1.1s cubic-bezier(.2,.8,.2,1),filter 1s}
+  .buddy{width:58%;transition:opacity .7s,transform 1s cubic-bezier(.5,0,.7,.4),max-height 1.1s;max-height:400px}
+  .leg{transform-box:fill-box;transform-origin:50% 0}
+  .walking .leg.l{animation:legA .3s ease-in-out infinite alternate}
+  .walking .leg.r{animation:legA .3s ease-in-out infinite alternate-reverse}
+  @keyframes legA{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+  .zoom .carrier .cakesvg{width:100%;margin:0 auto 0}
+  .zoom .buddy{opacity:0;transform:translateY(60px) scale(.8);max-height:0}
+  .zoom .bubble,.out .bubble{transform:scale(0)!important}
+  .hero:not(.zoom) .prompt{opacity:0;pointer-events:none}
+  .out .buddy{animation:none}
 </style>
 </head>
 <body class="locked sealed">
@@ -405,7 +420,7 @@
 
 <!-- ===== HERO ===== -->
 <section class="hero" id="hero">
-  <div class="dday" id="dday"><span>나현</span><i>💗</i><span>민아</span><b><em id="dd">0</em>일째</b></div>
+  <div class="dday" id="dday"><i>💗</i><b><em id="dd">0</em>일째</b><i>💗</i></div>
   <div class="frame" id="frame" role="button" aria-label="촛불 끄기">
     <div class="carrier" id="carrier"><div class="bobber">
       <div class="bubble" id="bubble">케이크 가져왔어!<br>촛불 후~ 불어줘 🎂</div>
@@ -423,22 +438,26 @@
       <circle cx="62" cy="148" r="5" fill="#ff7fa3"/><circle cx="100" cy="152" r="5" fill="#e5d6ff" stroke="#6b3b4a" stroke-width="2"/>
       <circle cx="138" cy="148" r="5" fill="#ff7fa3"/><circle cx="80" cy="98" r="4" fill="#ff7fa3"/><circle cx="120" cy="98" r="4" fill="#ff7fa3"/>
     </svg>
-      <svg class="buddy" viewBox="0 0 200 150" aria-hidden="true">
+      <svg class="buddy" viewBox="0 0 200 240" aria-hidden="true">
         <g stroke="#6b3b4a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-          <path class="arm l" d="M58 70 Q40 40 52 14" fill="none"/>
-          <path class="arm r" d="M142 70 Q160 40 148 14" fill="none"/>
-          <ellipse cx="72" cy="46" rx="12" ry="30" fill="#fff" transform="rotate(-14 72 46)"/>
-          <ellipse cx="128" cy="46" rx="12" ry="30" fill="#fff" transform="rotate(14 128 46)"/>
-          <ellipse cx="72" cy="48" rx="5" ry="18" fill="#ffc9d7" stroke="none" transform="rotate(-14 72 48)"/>
-          <ellipse cx="128" cy="48" rx="5" ry="18" fill="#ffc9d7" stroke="none" transform="rotate(14 128 48)"/>
-          <ellipse cx="100" cy="98" rx="52" ry="44" fill="#fff"/>
-          <ellipse class="foot l" cx="78" cy="140" rx="14" ry="8" fill="#fff"/>
-          <ellipse class="foot r" cx="122" cy="140" rx="14" ry="8" fill="#fff"/>
+          <path d="M70 150 Q40 100 50 22" fill="none"/>
+          <path d="M130 150 Q160 100 150 22" fill="none"/>
+          <circle cx="50" cy="20" r="8" fill="#fff"/><circle cx="150" cy="20" r="8" fill="#fff"/>
+          <g class="leg l"><rect x="76" y="186" width="20" height="34" rx="10" fill="#fff"/><ellipse cx="84" cy="222" rx="15" ry="9" fill="#fff"/></g>
+          <g class="leg r"><rect x="104" y="186" width="20" height="34" rx="10" fill="#fff"/><ellipse cx="116" cy="222" rx="15" ry="9" fill="#fff"/></g>
+          <ellipse cx="100" cy="168" rx="40" ry="34" fill="#fff"/>
+          <ellipse cx="100" cy="172" rx="20" ry="17" fill="#ffe3ec" stroke="none"/>
+          <ellipse cx="76" cy="42" rx="11" ry="28" fill="#fff" transform="rotate(-12 76 42)"/>
+          <ellipse cx="124" cy="42" rx="11" ry="28" fill="#fff" transform="rotate(12 124 42)"/>
+          <ellipse cx="76" cy="44" rx="4.5" ry="17" fill="#ffc9d7" stroke="none" transform="rotate(-12 76 44)"/>
+          <ellipse cx="124" cy="44" rx="4.5" ry="17" fill="#ffc9d7" stroke="none" transform="rotate(12 124 44)"/>
+          <circle cx="100" cy="100" r="44" fill="#fff"/>
+          <circle cx="146" cy="168" r="9" fill="#fff"/>
         </g>
-        <circle cx="82" cy="94" r="5" fill="#6b3b4a"/><circle cx="118" cy="94" r="5" fill="#6b3b4a"/>
-        <circle cx="84" cy="92" r="1.6" fill="#fff"/><circle cx="120" cy="92" r="1.6" fill="#fff"/>
-        <ellipse cx="70" cy="108" rx="9" ry="6" fill="#ffb6c8"/><ellipse cx="130" cy="108" rx="9" ry="6" fill="#ffb6c8"/>
-        <path class="mouth" d="M93 106 q7 8 14 0" fill="none" stroke="#6b3b4a" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="84" cy="98" r="5" fill="#6b3b4a"/><circle cx="116" cy="98" r="5" fill="#6b3b4a"/>
+        <circle cx="86" cy="96" r="1.6" fill="#fff"/><circle cx="118" cy="96" r="1.6" fill="#fff"/>
+        <ellipse cx="72" cy="112" rx="9" ry="6" fill="#ffb6c8"/><ellipse cx="128" cy="112" rx="9" ry="6" fill="#ffb6c8"/>
+        <path d="M93 110 q7 8 14 0" fill="none" stroke="#6b3b4a" stroke-width="3.5" stroke-linecap="round"/>
       </svg>
     </div></div>
   </div>
@@ -579,17 +598,17 @@ const hero=$('#hero');let done=false,stream=null;
 function blow(){
   if(done)return;done=true;play();
   if(stream){stream.getTracks().forEach(t=>t.stop());hero.classList.remove('listening')}
-  body.classList.add('out');const bb=document.getElementById('bubble');if(bb)bb.innerHTML='와아~ 생일 축하해!! 🎉';
+  body.classList.add('out');
   if(navigator.vibrate)navigator.vibrate(40);
   setTimeout(()=>{body.classList.add('lit');body.classList.remove('locked');play();setTimeout(()=>{const z=document.getElementById('letterZone');if(z&&!z.classList.contains('gone'))z.scrollIntoView({behavior:'smooth',block:'center'})},2200)},1100);
 }
-$('#frame').addEventListener('click',()=>{if(hero.classList.contains('arrived'))blow()});
+$('#frame').addEventListener('click',()=>{if(hero.classList.contains('zoom'))blow()});
 /* 총총총 걸어오기 */
 (()=>{const car=$('#carrier');hero.classList.add('walking');
   const iv=setInterval(()=>{const r=car.getBoundingClientRect(),hr=hero.getBoundingClientRect();if(r.right<0)return;
     const s=document.createElement('span');s.className='chong';s.textContent='총';
     s.style.left=(r.left-hr.left+r.width*.3+Math.random()*20)+'px';s.style.top=(r.bottom-hr.top-20)+'px';hero.appendChild(s);setTimeout(()=>s.remove(),1000)},330);
-  car.addEventListener('animationend',e=>{if(e.animationName!=='walkin')return;clearInterval(iv);hero.classList.remove('walking');hero.classList.add('arrived')});
+  car.addEventListener('animationend',e=>{if(e.animationName!=='walkin')return;clearInterval(iv);hero.classList.remove('walking');hero.classList.add('arrived');setTimeout(()=>hero.classList.add('zoom'),2000)});
 })();
 /* D+day */
 (()=>{const start=new Date(2019,2,2),now=new Date();const t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
@@ -782,6 +801,8 @@ document.body.appendChild(s);requestAnimationFrame(()=>requestAnimationFrame(()=
 setTimeout(()=>s.remove(),14500)},2200)})();
 </script>
 </body>
+</html>
+
 </html>
 
 </html>
