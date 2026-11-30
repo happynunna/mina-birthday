@@ -344,6 +344,7 @@
   .slider{padding:6px 24px 14px!important;gap:10px!important;scroll-padding:0 24px}
   .sl{flex:0 0 calc(100vw - 48px)!important;max-width:572px!important;border-radius:10px!important;box-shadow:none!important;transform:none!important;opacity:1!important;scroll-snap-align:center}
   .sl img{aspect-ratio:auto!important;height:min(118vw,640px);object-fit:cover}
+  .write .nm{flex:0 0 64px!important;border-right:1px solid var(--line)!important;margin-right:12px;padding-right:8px!important}
 </style>
 </head>
 <body class="locked sealed">
@@ -442,7 +443,7 @@
     
   </div>
   <div class="chips" id="chips"><button>🎂</button><button>🤍</button><button>🥹</button><button>🎉</button></div>
-  <form class="write" id="cf"><input id="ci" maxlength="100" placeholder="댓글 추가..."><button>게시</button></form>
+  <form class="write" id="cf"><input id="cname" class="nm" maxlength="12" placeholder="이름"><input id="ci" maxlength="100" placeholder="댓글 추가..."><button>게시</button></form>
 </section>
 
 <!-- bottom bar -->
@@ -669,10 +670,15 @@ $('#chips').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;c
 
 /* ---------- comments (saved on this device) ---------- */
 const cl=$('#cl');
-function addC(t,save){const d=document.createElement('div');d.className='c';d.innerHTML='<span class="av m"></span><div><b>mina</b><small>방금</small><p></p></div>';d.querySelector('p').textContent=t;cl.appendChild(d);$('#cn').textContent=cl.children.length;
-  if(save)try{const a=JSON.parse(localStorage.getItem('mina-c')||'[]');a.push(t);localStorage.setItem('mina-c',JSON.stringify(a))}catch(e){}}
-try{JSON.parse(localStorage.getItem('mina-c')||'[]').forEach(t=>addC(t,false))}catch(e){}
-$('#cf').addEventListener('submit',e=>{e.preventDefault();const v=$('#ci').value.trim();if(!v)return;addC(v,true);$('#ci').value=''});
+function addC(n,t,save){const d=document.createElement('div');d.className='c';d.innerHTML='<span class="av m"></span><div><b></b><small>방금</small><p></p></div>';
+  d.querySelector('b').textContent=n;d.querySelector('p').textContent=t;cl.appendChild(d);$('#cn').textContent=cl.children.length;
+  if(save)try{const a=JSON.parse(localStorage.getItem('mina-c2')||'[]');a.push({n,t});localStorage.setItem('mina-c2',JSON.stringify(a))}catch(e){}}
+try{JSON.parse(localStorage.getItem('mina-c2')||'[]').forEach(c=>addC(c.n,c.t,false))}catch(e){}
+try{$('#cname').value=localStorage.getItem('mina-name')||''}catch(e){}
+$('#cf').addEventListener('submit',e=>{e.preventDefault();const v=$('#ci').value.trim();if(!v)return;
+  const nm=$('#cname').value.trim();if(!nm){$('#cname').focus();toast('이름을 먼저 적어줘');return}
+  try{localStorage.setItem('mina-name',nm)}catch(e){}
+  addC(nm,v,true);$('#ci').value=''});
 </script>
 <script>
 (()=>{const ic=['💗','🎀','🌸','💕'];
@@ -682,6 +688,8 @@ document.body.appendChild(s);requestAnimationFrame(()=>requestAnimationFrame(()=
 setTimeout(()=>s.remove(),14500)},2200)})();
 </script>
 </body>
+</html>
+
 </html>
 
 </html>
