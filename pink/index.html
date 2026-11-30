@@ -406,6 +406,19 @@
   .zoom .bubble,.out .bubble{transform:scale(0)!important}
   .hero:not(.zoom) .prompt{opacity:0;pointer-events:none}
   .out .buddy{animation:none}
+
+  /* v4: 앞으로 들고 오기 + 클로즈업 */
+  .frame{position:relative;min-height:min(280px,72vw)}
+  .bobber{width:100%}
+  .buddy{width:70%!important;margin:0 auto!important;display:block}
+  .carrier .cakesvg.carry{position:absolute;left:28%;width:44%!important;top:41%;margin:0!important;z-index:2}
+  .paws{position:absolute;left:15%;width:70%;top:0;z-index:3;pointer-events:none}
+  .zoomer{transition:transform 1.1s cubic-bezier(.5,0,.3,1),opacity .9s .2s;transform-origin:50% 55%}
+  .zoom .zoomer{transform:scale(2.4);opacity:0}
+  .zoom .buddy{opacity:1!important;transform:none!important;max-height:none!important}
+  .cakesvg.big{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transform:scale(.45) translateY(30%);transition:opacity .8s .35s,transform 1.1s .2s cubic-bezier(.2,.8,.2,1);pointer-events:none;animation:none}
+  .zoom .cakesvg.big{opacity:1;transform:none;animation:bob 3s 1.4s ease-in-out infinite}
+  .bubble{left:62%!important;top:-4%!important}
 </style>
 </head>
 <body class="locked sealed">
@@ -420,11 +433,31 @@
 
 <!-- ===== HERO ===== -->
 <section class="hero" id="hero">
-  <div class="dday" id="dday"><i>💗</i><b><em id="dd">0</em>일째</b><i>💗</i></div>
+  <div class="dday" id="dday"><i>💗</i><b>김민아 생일 축하해</b><i>💗</i></div>
   <div class="frame" id="frame" role="button" aria-label="촛불 끄기">
-    <div class="carrier" id="carrier"><div class="bobber">
+    <div class="carrier" id="carrier"><div class="zoomer"><div class="bobber">
       <div class="bubble" id="bubble">케이크 가져왔어!<br>촛불 후~ 불어줘 🎂</div>
-      <svg class="cakesvg" viewBox="0 0 200 200" aria-label="케이크">
+      <svg class="buddy" viewBox="0 0 200 240" aria-hidden="true">
+          <g stroke="#6b3b4a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M136 182 q26 -6 20 -26 q-6 -14 -18 -4 q8 4 4 12 q-4 8 -12 6z" fill="#f0c48c"/>
+            <g class="leg l"><rect x="76" y="186" width="20" height="32" rx="10" fill="#f0c48c"/><ellipse cx="84" cy="221" rx="14" ry="8" fill="#fff6ea"/></g>
+            <g class="leg r"><rect x="104" y="186" width="20" height="32" rx="10" fill="#f0c48c"/><ellipse cx="116" cy="221" rx="14" ry="8" fill="#fff6ea"/></g>
+            <ellipse cx="100" cy="166" rx="38" ry="34" fill="#f0c48c"/>
+            <path d="M58 76 L64 34 Q70 30 92 58z" fill="#f0c48c"/>
+            <path d="M142 76 L136 34 Q130 30 108 58z" fill="#f0c48c"/>
+            <path d="M66 64 L69 44 L82 58z" fill="#ffc9d7" stroke="none"/>
+            <path d="M134 64 L131 44 L118 58z" fill="#ffc9d7" stroke="none"/>
+            <ellipse cx="100" cy="100" rx="50" ry="44" fill="#f0c48c"/>
+          </g>
+          <path d="M60 112 Q64 92 82 98 Q100 104 118 98 Q136 92 140 112 Q136 140 100 142 Q64 140 60 112z" fill="#fff6ea"/>
+          <circle cx="80" cy="98" r="5.5" fill="#4a2a33"/><circle cx="120" cy="98" r="5.5" fill="#4a2a33"/>
+          <circle cx="82" cy="96" r="1.8" fill="#fff"/><circle cx="122" cy="96" r="1.8" fill="#fff"/>
+          <ellipse cx="100" cy="112" rx="6" ry="4.5" fill="#4a2a33"/>
+          <path d="M100 116 v5 M100 121 q-6 6 -11 1 M100 121 q6 6 11 1" fill="none" stroke="#4a2a33" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="68" cy="118" rx="8" ry="5" fill="#ffb6c8" opacity=".9"/><ellipse cx="132" cy="118" rx="8" ry="5" fill="#ffb6c8" opacity=".9"/>
+          <g transform="translate(132 50) rotate(18)"><path d="M0 0 l-14 -9 v18z M0 0 l14 -9 v18z" fill="#ff8fb1" stroke="#6b3b4a" stroke-width="3" stroke-linejoin="round"/><circle r="4.5" fill="#ff8fb1" stroke="#6b3b4a" stroke-width="3"/></g>
+        </svg>
+      <svg class="cakesvg carry" viewBox="0 0 200 200" aria-label="케이크">
       <g stroke="#6b3b4a" stroke-width="3.5" stroke-linejoin="round">
         <ellipse cx="100" cy="172" rx="78" ry="12" fill="#fff"/>
         <rect x="35" y="110" width="130" height="60" rx="14" fill="#ffc9d7"/>
@@ -438,41 +471,29 @@
       <circle cx="62" cy="148" r="5" fill="#ff7fa3"/><circle cx="100" cy="152" r="5" fill="#e5d6ff" stroke="#6b3b4a" stroke-width="2"/>
       <circle cx="138" cy="148" r="5" fill="#ff7fa3"/><circle cx="80" cy="98" r="4" fill="#ff7fa3"/><circle cx="120" cy="98" r="4" fill="#ff7fa3"/>
     </svg>
-      <svg class="buddy" viewBox="0 0 200 240" aria-hidden="true">
-        <g stroke="#6b3b4a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-          <!-- 팔 (케이크 들기) -->
-          <path d="M72 150 Q44 100 52 26" fill="none" stroke-width="16" stroke="#6b3b4a"/>
-          <path d="M72 150 Q44 100 52 26" fill="none" stroke-width="9" stroke="#f0c48c"/>
-          <path d="M128 150 Q156 100 148 26" fill="none" stroke-width="16" stroke="#6b3b4a"/>
-          <path d="M128 150 Q156 100 148 26" fill="none" stroke-width="9" stroke="#f0c48c"/>
-          <circle cx="52" cy="22" r="9" fill="#fff6ea"/><circle cx="148" cy="22" r="9" fill="#fff6ea"/>
-          <!-- 꼬리 -->
-          <path d="M136 182 q26 -6 20 -26 q-6 -14 -18 -4 q8 4 4 12 q-4 8 -12 6z" fill="#f0c48c"/>
-          <!-- 다리 -->
-          <g class="leg l"><rect x="76" y="186" width="20" height="32" rx="10" fill="#f0c48c"/><ellipse cx="84" cy="221" rx="14" ry="8" fill="#fff6ea"/></g>
-          <g class="leg r"><rect x="104" y="186" width="20" height="32" rx="10" fill="#f0c48c"/><ellipse cx="116" cy="221" rx="14" ry="8" fill="#fff6ea"/></g>
-          <!-- 몸 -->
-          <ellipse cx="100" cy="166" rx="38" ry="34" fill="#f0c48c"/>
-          <ellipse cx="100" cy="172" rx="22" ry="22" fill="#fff6ea" stroke="none"/>
-          <!-- 귀 -->
-          <path d="M58 76 L64 34 Q70 30 92 58z" fill="#f0c48c"/>
-          <path d="M142 76 L136 34 Q130 30 108 58z" fill="#f0c48c"/>
-          <path d="M66 64 L69 44 L82 58z" fill="#ffc9d7" stroke="none"/>
-          <path d="M134 64 L131 44 L118 58z" fill="#ffc9d7" stroke="none"/>
-          <!-- 머리 -->
-          <ellipse cx="100" cy="100" rx="50" ry="44" fill="#f0c48c"/>
-        </g>
-        <!-- 하얀 얼굴 아랫부분 -->
-        <path d="M60 112 Q64 92 82 98 Q100 104 118 98 Q136 92 140 112 Q136 140 100 142 Q64 140 60 112z" fill="#fff6ea"/>
-        <circle cx="80" cy="98" r="5.5" fill="#4a2a33"/><circle cx="120" cy="98" r="5.5" fill="#4a2a33"/>
-        <circle cx="82" cy="96" r="1.8" fill="#fff"/><circle cx="122" cy="96" r="1.8" fill="#fff"/>
-        <ellipse cx="100" cy="112" rx="6" ry="4.5" fill="#4a2a33"/>
-        <path d="M100 116 v5 M100 121 q-6 6 -11 1 M100 121 q6 6 11 1" fill="none" stroke="#4a2a33" stroke-width="3" stroke-linecap="round"/>
-        <ellipse cx="68" cy="118" rx="8" ry="5" fill="#ffb6c8" opacity=".9"/><ellipse cx="132" cy="118" rx="8" ry="5" fill="#ffb6c8" opacity=".9"/>
-        <!-- 리본 -->
-        <g transform="translate(132 50) rotate(18)"><path d="M0 0 l-14 -9 v18z M0 0 l14 -9 v18z" fill="#ff8fb1" stroke="#6b3b4a" stroke-width="3" stroke-linejoin="round"/><circle r="4.5" fill="#ff8fb1" stroke="#6b3b4a" stroke-width="3"/></g>
-      </svg>
-    </div></div>
+      <svg class="paws" viewBox="0 0 200 240" aria-hidden="true">
+          <path d="M72 146 Q52 150 46 166" fill="none" stroke="#6b3b4a" stroke-width="16" stroke-linecap="round"/>
+          <path d="M72 146 Q52 150 46 166" fill="none" stroke="#f0c48c" stroke-width="9" stroke-linecap="round"/>
+          <path d="M128 146 Q148 150 154 166" fill="none" stroke="#6b3b4a" stroke-width="16" stroke-linecap="round"/>
+          <path d="M128 146 Q148 150 154 166" fill="none" stroke="#f0c48c" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="46" cy="168" r="9" fill="#fff6ea" stroke="#6b3b4a" stroke-width="4"/>
+          <circle cx="154" cy="168" r="9" fill="#fff6ea" stroke="#6b3b4a" stroke-width="4"/>
+        </svg>
+    </div></div></div>
+    <svg class="cakesvg big" viewBox="0 0 200 200" aria-label="케이크">
+      <g stroke="#6b3b4a" stroke-width="3.5" stroke-linejoin="round">
+        <ellipse cx="100" cy="172" rx="78" ry="12" fill="#fff"/>
+        <rect x="35" y="110" width="130" height="60" rx="14" fill="#ffc9d7"/>
+        <path d="M35 122 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q5 7 10 0 V118 a14 14 0 0 0 -14 -12 H49 a14 14 0 0 0 -14 12z" fill="#fff6ee"/>
+        <rect x="55" y="70" width="90" height="42" rx="12" fill="#ffe7a8"/>
+        <path d="M55 82 q9 12 18 0 q9 12 18 0 q9 12 18 0 q9 12 18 0 q9 12 18 0 V80 a12 12 0 0 0 -12 -10 H67 a12 12 0 0 0 -12 10z" fill="#fff"/>
+        <rect x="96" y="40" width="9" height="30" rx="3" fill="#c9f0de"/>
+      </g>
+      <g class="cflame"><path d="M100.5 18 q10 13 0 22 q-10 -9 0 -22z" fill="#ffb347" stroke="#6b3b4a" stroke-width="2.5"/></g>
+      <g class="csmoke" fill="none" stroke="#b07a8b" stroke-width="3" stroke-linecap="round"><path d="M100 36 q-6 -8 0 -16 q6 -8 0 -16"/></g>
+      <circle cx="62" cy="148" r="5" fill="#ff7fa3"/><circle cx="100" cy="152" r="5" fill="#e5d6ff" stroke="#6b3b4a" stroke-width="2"/>
+      <circle cx="138" cy="148" r="5" fill="#ff7fa3"/><circle cx="80" cy="98" r="4" fill="#ff7fa3"/><circle cx="120" cy="98" r="4" fill="#ff7fa3"/>
+    </svg>
   </div>
   <div class="prompt">
     <p>MAKE A WISH</p>
@@ -626,7 +647,7 @@ $('#frame').addEventListener('click',()=>{if(hero.classList.contains('zoom'))blo
 })();
 /* D+day */
 (()=>{const start=new Date(2019,2,2),now=new Date();const t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  const n=Math.round((t-start)/864e5)+1;const el=$('#dd');let s=null;
+  const n=Math.round((t-start)/864e5)+1;const el=$('#dd');if(!el)return;let s=null;
   (function f(ts){if(!s)s=ts;const p=Math.min(1,(ts-s)/1600);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(f)})(performance.now());
 })();
 $('#tapBlow').addEventListener('click',e=>{e.stopPropagation();blow()});
